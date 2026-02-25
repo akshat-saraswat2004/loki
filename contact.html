@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>LOKI | Contact the Variant</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Special+Elite&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    :root{
+      --void:#020508;--dark:#050d0a;--surface:#071410;--card:#0b1e16;--border:#133325;
+      --green:#00ff88;--green2:#00cc6a;--green3:#004d28;
+      --gold:#c9a84c;--gold2:#f0c96a;--gold3:#8a6a1a;
+      --tva:#d4a84b;--nexus:#7b00ff;
+      --text:#e8f5ee;--muted:#4a7a60;
+      --font-h:'Cinzel Decorative',serif;--font-s:'Cinzel',serif;--font-m:'Special Elite',cursive;
+    }
+    html{scroll-behavior:smooth;}
+    body{background:var(--void);color:var(--text);font-family:var(--font-s);min-height:100vh;overflow-x:hidden;cursor:none;}
+    body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:998;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,255,136,0.01) 3px,rgba(0,255,136,0.01) 4px);}
+    .cursor{position:fixed;width:20px;height:20px;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);border:2px solid var(--green);border-radius:50%;box-shadow:0 0 12px var(--green);}
+    .cursor-dot{position:fixed;width:5px;height:5px;background:var(--gold2);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);box-shadow:0 0 8px var(--gold2);}
+
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 5%;background:rgba(2,5,8,0.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+    nav::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--green),var(--gold2),var(--green),transparent);animation:shimmer 4s ease-in-out infinite;}
+    @keyframes shimmer{0%,100%{opacity:0.4;}50%{opacity:1;}}
+    .logo{font-family:var(--font-h);font-size:1.6rem;letter-spacing:0.08em;color:var(--gold2);text-shadow:0 0 15px rgba(201,168,76,0.6);text-decoration:none;display:flex;align-items:center;gap:10px;}
+    .logo-snake{animation:sway-logo 3s ease-in-out infinite alternate;display:inline-block;}
+    @keyframes sway-logo{0%{transform:rotate(-8deg);}100%{transform:rotate(8deg);}}
+    .nav-links{display:flex;list-style:none;}
+    .nav-links a{font-family:var(--font-s);font-size:0.85rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:0.6rem 1.2rem;position:relative;transition:color 0.3s;}
+    .nav-links a::before{content:'';position:absolute;inset:0;border:1px solid transparent;transition:border-color 0.3s;}
+    .nav-links a:hover{color:var(--green);}
+    .nav-links a:hover::before{border-color:rgba(0,255,136,0.25);}
+    .nav-links a.active{color:var(--gold2);}
+    .nav-links a.active::before{border-color:rgba(201,168,76,0.3);}
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+    .hamburger span{display:block;width:26px;height:1px;background:var(--gold2);}
+    .tva-stamp{position:fixed;bottom:1.5rem;right:1.5rem;z-index:200;font-family:var(--font-m);font-size:0.58rem;letter-spacing:0.2em;color:var(--tva);opacity:0.45;border:1px solid rgba(212,168,75,0.2);padding:0.35rem 0.7rem;pointer-events:none;}
+
+    /* CONTACT HERO */
+    .contact-hero{padding:10rem 5% 4rem;position:relative;overflow:hidden;min-height:58vh;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(180deg,var(--dark) 0%,var(--void) 100%);}
+
+    /* Portal bg */
+    .portal-bg{position:absolute;right:-5%;top:50%;transform:translateY(-50%);width:500px;height:500px;border-radius:50%;pointer-events:none;background:radial-gradient(ellipse,rgba(123,0,255,0.08) 0%,rgba(0,255,136,0.04) 50%,transparent 70%);animation:pb-pulse 5s ease-in-out infinite;}
+    @keyframes pb-pulse{0%,100%{opacity:0.6;}50%{opacity:1;}}
+    .portal-bg::before{content:'';position:absolute;inset:30px;border-radius:50%;border:1px dashed rgba(0,255,136,0.1);animation:spin-slow 35s linear infinite;}
+    .portal-bg::after{content:'';position:absolute;inset:80px;border-radius:50%;border:1px solid rgba(201,168,76,0.07);animation:spin-slow 20s linear infinite reverse;}
+    @keyframes spin-slow{to{transform:rotate(360deg);}}
+
+    /* floating rune particles */
+    .rune{position:absolute;font-size:1.2rem;opacity:0.05;animation:float-rune ease-in-out infinite;pointer-events:none;color:var(--gold2);}
+    @keyframes float-rune{0%,100%{transform:translateY(0);}50%{transform:translateY(-15px);}}
+
+    .page-tag{font-family:var(--font-m);font-size:0.7rem;letter-spacing:0.3em;color:var(--tva);margin-bottom:0.8rem;text-transform:uppercase;}
+    .page-tag::before{content:'⟩ ';}
+    .contact-hero h1{font-family:var(--font-h);font-size:clamp(3rem,9vw,8rem);line-height:0.88;letter-spacing:0.05em;margin-bottom:1.2rem;position:relative;z-index:1;}
+    .ch1-gold{color:var(--gold2);display:block;text-shadow:0 0 30px rgba(201,168,76,0.4);}
+    .ch1-green{color:var(--green);font-family:var(--font-s);font-size:clamp(1rem,2vw,1.7rem);letter-spacing:0.3em;display:block;font-weight:400;text-shadow:0 0 15px rgba(0,255,136,0.4);}
+    .contact-hero p{font-family:var(--font-m);font-size:0.88rem;letter-spacing:0.04em;color:var(--muted);max-width:460px;line-height:1.95;position:relative;z-index:1;}
+
+    /* MAIN GRID */
+    .contact-main{display:grid;grid-template-columns:1fr 1.6fr;gap:3rem;padding:4rem 5% 6rem;align-items:start;}
+
+    /* INFO */
+    .info-stack{display:flex;flex-direction:column;gap:1px;background:var(--border);}
+    .ic{background:var(--card);padding:1.6rem;display:flex;align-items:center;gap:1.2rem;position:relative;overflow:hidden;transition:background 0.25s;}
+    .ic:hover{background:#0d2820;}
+    .ic::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--green3),var(--green));transform:scaleY(0);transform-origin:top;transition:transform 0.3s;}
+    .ic:hover::before{transform:scaleY(1);}
+    .ii{width:46px;height:46px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.3rem;background:rgba(0,255,136,0.07);border:1px solid rgba(0,255,136,0.15);clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);}
+    .ic h4{font-family:var(--font-s);font-size:0.72rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--green);margin-bottom:0.2rem;}
+    .ic p{font-family:var(--font-m);font-size:0.85rem;color:var(--muted);}
+
+    /* TVA alert box */
+    .tva-alert{margin-top:1px;background:var(--card);border:1px solid rgba(212,168,75,0.2);padding:1.5rem;position:relative;overflow:hidden;}
+    .tva-alert::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--tva),transparent);}
+    .ta-title{font-family:var(--font-s);font-size:0.7rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--tva);margin-bottom:0.8rem;display:flex;align-items:center;gap:8px;}
+    .ta-dot{width:6px;height:6px;background:var(--tva);border-radius:50%;animation:blink 1.2s ease-in-out infinite;}
+    @keyframes blink{0%,100%{opacity:1;}50%{opacity:0.2;}}
+    .ta-text{font-family:var(--font-m);font-size:0.78rem;letter-spacing:0.04em;color:var(--muted);line-height:1.8;}
+    .ta-text span{color:var(--tva);}
+
+    /* FORM */
+    .form-panel{background:var(--card);border:1px solid var(--border);padding:2.8rem;position:relative;overflow:hidden;}
+    .form-panel::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--green3),var(--green),var(--gold2),var(--green),var(--green3));}
+    .fp-title{font-family:var(--font-h);font-size:1.8rem;letter-spacing:0.06em;color:var(--gold2);margin-bottom:0.3rem;}
+    .fp-sub{font-family:var(--font-m);font-size:0.72rem;letter-spacing:0.2em;color:var(--muted);margin-bottom:2rem;text-transform:uppercase;}
+    .fp-sub::before{content:'// ';}
+
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+    .fg{display:flex;flex-direction:column;gap:0.35rem;margin-bottom:1rem;}
+    .fg label{font-family:var(--font-s);font-size:0.68rem;font-weight:700;letter-spacing:0.25em;text-transform:uppercase;color:var(--green);opacity:0.8;}
+    .fg input,.fg textarea,.fg select{
+      background:var(--surface);border:none;border-bottom:1px solid var(--border);
+      padding:0.75rem 0.5rem;color:var(--text);font-family:var(--font-m);font-size:0.92rem;
+      outline:none;transition:border-color 0.25s;resize:vertical;letter-spacing:0.04em;
+    }
+    .fg input:focus,.fg textarea:focus,.fg select:focus{border-bottom-color:var(--green);box-shadow:0 1px 0 var(--green);}
+    .fg input::placeholder,.fg textarea::placeholder{color:rgba(74,122,96,0.4);font-size:0.85rem;}
+    .fg textarea{min-height:120px;border:1px solid var(--border);border-bottom:1px solid var(--border);padding:0.75rem;}
+    .fg textarea:focus{border-color:rgba(0,255,136,0.2);border-bottom-color:var(--green);}
+    .fg select option{background:var(--surface);}
+
+    /* Realm selector chips */
+    .realm-chips{display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:0.3rem;}
+    .rchip{font-family:var(--font-m);font-size:0.68rem;letter-spacing:0.12em;padding:0.38rem 0.85rem;border:1px solid var(--border);color:var(--muted);cursor:pointer;transition:all 0.2s;text-transform:uppercase;}
+    .rchip:hover{color:var(--gold2);border-color:rgba(201,168,76,0.4);}
+    .rchip.active{color:var(--gold2);border-color:var(--gold3);background:rgba(201,168,76,0.06);}
+
+    .btn-loki{width:100%;padding:1rem;background:linear-gradient(135deg,var(--green3),#006638);color:#c8ffdf;font-family:var(--font-h);font-size:1.3rem;letter-spacing:0.12em;border:1px solid rgba(0,255,136,0.3);cursor:pointer;transition:all 0.3s;margin-top:0.5rem;display:block;}
+    .btn-loki:hover{box-shadow:0 0 40px rgba(0,255,136,0.2);transform:translateY(-2px);}
+
+    /* SUCCESS */
+    .success-veil{display:none;position:absolute;inset:0;background:var(--card);flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3rem;z-index:20;}
+    .success-veil.show{display:flex;animation:veil-appear 0.6s ease;}
+    @keyframes veil-appear{from{opacity:0;transform:scale(0.95);}to{opacity:1;transform:scale(1);}}
+    .sv-icon{font-size:5rem;margin-bottom:1rem;animation:sv-float 3s ease-in-out infinite;}
+    @keyframes sv-float{0%,100%{transform:translateY(0) rotate(-5deg);}50%{transform:translateY(-12px) rotate(5deg);}}
+    .sv-title{font-family:var(--font-h);font-size:2.5rem;letter-spacing:0.06em;color:var(--gold2);text-shadow:0 0 20px rgba(201,168,76,0.4);margin-bottom:0.6rem;}
+    .sv-sub{font-family:var(--font-m);font-size:0.82rem;color:var(--muted);line-height:1.85;max-width:280px;}
+    .sv-file{font-family:var(--font-m);font-size:0.6rem;letter-spacing:0.2em;color:var(--tva);margin-top:1rem;opacity:0.7;}
+
+    /* SACRED LOCATIONS */
+    .locations{padding:0 5% 5rem;}
+    .loc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--border);margin-top:2rem;}
+    .loc-card{background:var(--card);padding:2rem 1.5rem;text-align:center;position:relative;overflow:hidden;transition:background 0.3s;}
+    .loc-card:hover{background:#0d2820;}
+    .loc-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--green),transparent);transform:scaleX(0);transform-origin:center;transition:transform 0.4s;}
+    .loc-card:hover::after{transform:scaleX(1);}
+    .loc-icon{font-size:2.5rem;display:block;margin-bottom:0.8rem;filter:drop-shadow(0 0 6px var(--green));}
+    .loc-name{font-family:var(--font-s);font-size:0.95rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold2);margin-bottom:0.3rem;}
+    .loc-desc{font-family:var(--font-m);font-size:0.75rem;color:var(--muted);line-height:1.7;}
+
+    footer{border-top:1px solid var(--border);background:var(--surface);padding:2rem 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;position:relative;}
+    footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--green),var(--gold2),var(--green),transparent);opacity:0.4;}
+    footer p{font-family:var(--font-m);font-size:0.7rem;letter-spacing:0.12em;color:var(--muted);}
+    .fl{display:flex;gap:1.5rem;}
+    .fl a{font-family:var(--font-s);font-size:0.78rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.2s;}
+    .fl a:hover{color:var(--green);}
+
+    @media(max-width:768px){
+      .nav-links{display:none;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(2,5,8,0.98);border-bottom:1px solid var(--border);padding:1rem 5%;}
+      .nav-links.open{display:flex;}
+      .nav-links a{padding:0.75rem 0;border-bottom:1px solid var(--border);}
+      .hamburger{display:flex;}
+      .contact-main{grid-template-columns:1fr;}
+      .form-row{grid-template-columns:1fr;}
+      .form-panel{padding:2rem 1.5rem;}
+      .portal-bg{display:none;}
+      footer{flex-direction:column;align-items:flex-start;}
+    }
+  </style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="tva-stamp">TVA CLASSIFIED · NEXUS EVENT DETECTED</div>
+
+<nav>
+  <a href="home.html" class="logo"><span class="logo-snake">🐍</span> LOKI</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="home.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+  <div class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<section class="contact-hero" id="contactHero">
+  <div class="portal-bg"></div>
+  <div class="page-tag">Transmit Across Timelines</div>
+  <h1>
+    <span class="ch1-green">Send Word Across</span>
+    <span class="ch1-gold">THE NEXUS</span>
+  </h1>
+  <p>Every message sent creates a nexus event. I monitor all branches. Your signal will reach me — whichever timeline you're broadcasting from.</p>
+</section>
+
+<div class="contact-main">
+
+  <!-- INFO COLUMN -->
+  <div>
+    <div class="info-stack">
+      <div class="ic"><div class="ii">📍</div><div><h4>Base Realm</h4><p>Asgard (via New York, Earth-616)</p></div></div>
+      <div class="ic"><div class="ii">✉️</div><div><h4>Encrypted Raven</h4><p>loki@tva.sacred.timeline</p></div></div>
+      <div class="ic"><div class="ii">📞</div><div><h4>Nexus Frequency</h4><p>+∞ 00000 L1130</p></div></div>
+      <div class="ic"><div class="ii">⏳</div><div><h4>Response Window</h4><p>Across all time — instantly</p></div></div>
+    </div>
+
+    <div class="tva-alert">
+      <div class="ta-title"><span class="ta-dot"></span> TVA NOTICE — ACTIVE</div>
+      <p class="ta-text">This contact form <span>may create a Nexus Event</span>. The TVA is monitoring all transmissions. Your timeline remains intact — for now. Proceed with <span>glorious purpose</span>.</p>
+    </div>
+  </div>
+
+  <!-- FORM COLUMN -->
+  <div class="form-panel" id="formPanel">
+    <div class="success-veil" id="successVeil">
+      <div class="sv-icon">🐍</div>
+      <div class="sv-title">NEXUS EVENT CREATED</div>
+      <p class="sv-sub">Your transmission has crossed timelines. Loki will respond — though the timeline of that response remains delightfully uncertain.</p>
+      <div class="sv-file">TVA CASE FILE #∞ · SIGNAL RECEIVED · BRANCH STABLE</div>
+    </div>
+
+    <div class="fp-title">SUBMIT YOUR REPORT</div>
+    <div class="fp-sub">TVA Standard Form · Cross-Timeline Transmission</div>
+
+    <div class="form-row">
+      <div class="fg"><label>Given Name</label><input type="text" placeholder="Thor Odinson" id="fname"/></div>
+      <div class="fg"><label>Variant Designation</label><input type="text" placeholder="V-XXXXX" id="lname"/></div>
+    </div>
+    <div class="fg"><label>Timeline of Origin</label><input type="email" placeholder="you@yourtimeline.realm" id="email"/></div>
+    <div class="fg"><label>Realm / Organization</label><input type="text" placeholder="e.g. Asgard, TVA, Void" id="org"/></div>
+
+    <div class="fg">
+      <label>Nature of Contact</label>
+      <div class="realm-chips" id="realmChips">
+        <span class="rchip active" onclick="selectChip(this)">Alliance</span>
+        <span class="rchip" onclick="selectChip(this)">Mischief</span>
+        <span class="rchip" onclick="selectChip(this)">TVA Matter</span>
+        <span class="rchip" onclick="selectChip(this)">Nexus Event</span>
+        <span class="rchip" onclick="selectChip(this)">Other</span>
+      </div>
+    </div>
+
+    <div class="fg">
+      <label>Threat Level</label>
+      <select>
+        <option>Glorious (Low Priority)</option>
+        <option>Worthy of Mischief (Medium)</option>
+        <option>Sacred Timeline Risk (High)</option>
+        <option>Multiverse Crisis (URGENT)</option>
+      </select>
+    </div>
+
+    <div class="fg">
+      <label>Your Message to the God of Mischief</label>
+      <textarea placeholder="Speak freely. The TVA is listening — but so am I..." id="message"></textarea>
+    </div>
+
+    <button class="btn-loki" onclick="submitForm()">TRANSMIT ACROSS THE NEXUS ⚡</button>
+  </div>
+</div>
+
+<!-- SACRED LOCATIONS -->
+<section class="locations">
+  <div class="page-tag">known coordinates</div>
+  <h2 style="font-family:var(--font-h);font-size:clamp(1.8rem,4vw,3.5rem);letter-spacing:0.06em;"><span style="color:var(--gold2);">REALMS</span> OF OPERATION</h2>
+  <div class="loc-grid">
+    <div class="loc-card"><span class="loc-icon">⚡</span><div class="loc-name">Asgard</div><div class="loc-desc">Home realm. Occasionally destroyed. Always rebuilt. Will always be home.</div></div>
+    <div class="loc-card"><span class="loc-icon">🌀</span><div class="loc-name">The TVA</div><div class="loc-desc">Timeless. Windowless. Surprisingly good coffee. Now under new management.</div></div>
+    <div class="loc-card"><span class="loc-icon">🕳️</span><div class="loc-name">The Void</div><div class="loc-desc">End of the Sacred Timeline. Alligator Loki lives here. Do not visit.</div></div>
+    <div class="loc-card"><span class="loc-icon">🏰</span><div class="loc-name">The Citadel</div><div class="loc-desc">End of Time. Where the loom lives. Where I remain. Where it all holds together.</div></div>
+  </div>
+</section>
+
+<footer>
+  <p>© THE SACRED TIMELINE — ALL VARIANTS RESERVED — TVA OVERSIGHT ACTIVE</p>
+  <div class="fl">
+    <a href="#">Pruning Policy</a><a href="#">TVA Terms</a><a href="about.html">About</a>
+  </div>
+</footer>
+
+<script>
+  const cursor=document.getElementById('cursor'),dot=document.getElementById('cursorDot');
+  let mx=0,my=0,cx=0,cy=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px';});
+  function anim(){cx+=(mx-cx)*0.1;cy+=(my-cy)*0.1;cursor.style.left=cx+'px';cursor.style.top=cy+'px';requestAnimationFrame(anim);}anim();
+
+  // floating runes
+  const runes=['ᚱ','ᚦ','ᚠ','ᚢ','ᚩ','ᚷ','ᚹ','ᛁ','ᛇ','ᛈ'];
+  const ch=document.getElementById('contactHero');
+  for(let i=0;i<12;i++){const r=document.createElement('div');r.className='rune';r.textContent=runes[i%runes.length];r.style.cssText=`left:${Math.random()*100}%;top:${10+Math.random()*80}%;animation-duration:${5+Math.random()*6}s;animation-delay:${Math.random()*4}s;font-size:${0.8+Math.random()*2}rem;`;ch.appendChild(r);}
+
+  function selectChip(el){document.querySelectorAll('.rchip').forEach(c=>c.classList.remove('active'));el.classList.add('active');}
+
+  function submitForm(){
+    const fn=document.getElementById('fname').value,em=document.getElementById('email').value;
+    if(!fn||!em){alert('Please fill in at least your name and timeline of origin.');return;}
+    document.getElementById('successVeil').classList.add('show');
+  }
+</script>
+</body>
+</html>

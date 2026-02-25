@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>LOKI | God of Mischief</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Special+Elite&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    :root{
+      --void:#020508;--dark:#050d0a;--surface:#071410;--card:#0b1e16;--border:#133325;
+      --green:#00ff88;--green2:#00cc6a;--green3:#004d28;
+      --gold:#c9a84c;--gold2:#f0c96a;--gold3:#8a6a1a;
+      --tva:#d4a84b;--nexus:#7b00ff;
+      --text:#e8f5ee;--muted:#4a7a60;
+      --font-h:'Cinzel Decorative',serif;--font-s:'Cinzel',serif;--font-m:'Special Elite',cursive;
+    }
+    html{scroll-behavior:smooth;}
+    body{background:var(--void);color:var(--text);font-family:var(--font-s);min-height:100vh;overflow-x:hidden;cursor:none;}
+    body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:998;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,255,136,0.012) 3px,rgba(0,255,136,0.012) 4px);}
+
+    .cursor{position:fixed;width:20px;height:20px;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);border:2px solid var(--green);border-radius:50%;box-shadow:0 0 12px var(--green),0 0 25px rgba(0,255,136,0.3);}
+    .cursor-dot{position:fixed;width:5px;height:5px;background:var(--gold2);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);box-shadow:0 0 8px var(--gold2);}
+
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 5%;background:rgba(2,5,8,0.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+    nav::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--green),var(--gold2),var(--green),transparent);animation:shimmer 4s ease-in-out infinite;}
+    @keyframes shimmer{0%,100%{opacity:0.4;}50%{opacity:1;}}
+    .logo{font-family:var(--font-h);font-size:1.6rem;letter-spacing:0.08em;color:var(--gold2);text-shadow:0 0 15px rgba(201,168,76,0.6);text-decoration:none;display:flex;align-items:center;gap:10px;}
+    .logo-snake{animation:sway-logo 3s ease-in-out infinite alternate;display:inline-block;}
+    @keyframes sway-logo{0%{transform:rotate(-8deg);}100%{transform:rotate(8deg);}}
+    .nav-links{display:flex;list-style:none;}
+    .nav-links a{font-family:var(--font-s);font-size:0.85rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:0.6rem 1.2rem;position:relative;transition:color 0.3s;}
+    .nav-links a::before{content:'';position:absolute;inset:0;border:1px solid transparent;transition:border-color 0.3s;}
+    .nav-links a:hover{color:var(--green);}
+    .nav-links a:hover::before{border-color:rgba(0,255,136,0.25);}
+    .nav-links a.active{color:var(--gold2);}
+    .nav-links a.active::before{border-color:rgba(201,168,76,0.3);}
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+    .hamburger span{display:block;width:26px;height:1px;background:var(--gold2);}
+
+    .tva-stamp{position:fixed;bottom:1.5rem;right:1.5rem;z-index:200;font-family:var(--font-m);font-size:0.58rem;letter-spacing:0.2em;color:var(--tva);opacity:0.45;border:1px solid rgba(212,168,75,0.2);padding:0.35rem 0.7rem;pointer-events:none;}
+
+    /* HERO */
+    .hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:8rem 5% 5rem;overflow:hidden;}
+
+    .timeline-lines{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+    .tl-line{position:absolute;height:1px;background:linear-gradient(90deg,transparent,rgba(0,255,136,0.15),rgba(201,168,76,0.1),transparent);animation:tl-flow linear infinite;}
+    @keyframes tl-flow{0%{transform:translateX(-100vw);}100%{transform:translateX(100vw);}}
+
+    .portal{position:absolute;right:-5%;top:50%;transform:translateY(-50%);width:min(58vw,680px);height:min(58vw,680px);border-radius:50%;pointer-events:none;background:radial-gradient(ellipse at center,rgba(123,0,255,0.07) 0%,rgba(0,255,136,0.04) 40%,transparent 70%);animation:portal-pulse 6s ease-in-out infinite;}
+    .portal::before{content:'';position:absolute;inset:20px;border-radius:50%;border:1px dashed rgba(201,168,76,0.12);animation:spin-slow 40s linear infinite;}
+    .portal::after{content:'';position:absolute;inset:55px;border-radius:50%;border:1px solid rgba(0,255,136,0.06);animation:spin-slow 22s linear infinite reverse;}
+    .portal-inner{position:absolute;inset:120px;border-radius:50%;border:2px solid rgba(201,168,76,0.04);display:flex;align-items:center;justify-content:center;font-family:var(--font-h);font-size:min(8vw,90px);color:rgba(0,255,136,0.04);animation:portal-text-pulse 5s ease-in-out infinite;}
+    @keyframes portal-pulse{0%,100%{box-shadow:0 0 80px rgba(0,255,136,0.06),0 0 160px rgba(123,0,255,0.04);}50%{box-shadow:0 0 120px rgba(0,255,136,0.1),0 0 240px rgba(123,0,255,0.08);}}
+    @keyframes portal-text-pulse{0%,100%{opacity:0.4;}50%{opacity:1;}}
+    @keyframes spin-slow{to{transform:rotate(360deg);}}
+
+    .rune{position:absolute;font-size:1.5rem;opacity:0.05;animation:float-rune ease-in-out infinite;pointer-events:none;color:var(--gold2);}
+    @keyframes float-rune{0%,100%{transform:translateY(0) rotate(0deg);}50%{transform:translateY(-18px) rotate(8deg);}}
+
+    .variant-tag{font-family:var(--font-m);font-size:0.72rem;letter-spacing:0.3em;color:var(--tva);margin-bottom:1.5rem;position:relative;z-index:1;display:flex;align-items:center;gap:10px;}
+    .vbadge{background:var(--tva);color:#040200;font-size:0.58rem;font-weight:700;padding:0.18rem 0.6rem;letter-spacing:0.2em;}
+
+    .hero h1{font-family:var(--font-h);font-size:clamp(4.5rem,12vw,11rem);line-height:0.85;letter-spacing:0.05em;position:relative;z-index:1;margin-bottom:1.2rem;}
+    .h1-main{color:var(--gold2);display:block;text-shadow:0 0 30px rgba(240,201,106,0.5),0 0 80px rgba(201,168,76,0.2);}
+    .h1-green{color:var(--green);font-family:var(--font-s);font-size:clamp(1.1rem,2.5vw,2.2rem);letter-spacing:0.35em;display:block;text-shadow:0 0 20px rgba(0,255,136,0.5);font-weight:400;margin-bottom:0.3rem;}
+    .h1-wire{color:transparent;-webkit-text-stroke:1px rgba(201,168,76,0.35);font-size:clamp(2rem,5.5vw,5rem);display:block;letter-spacing:0.12em;}
+
+    /* Glitch effect */
+    .glitch{position:relative;}
+    .glitch::before,.glitch::after{content:attr(data-text);position:absolute;top:0;left:0;width:100%;height:100%;}
+    .glitch::before{color:var(--nexus);clip:rect(0,900px,0,0);animation:g1 5s infinite linear alternate-reverse;opacity:0.7;}
+    .glitch::after{color:var(--green);clip:rect(0,900px,0,0);animation:g2 3.5s infinite linear alternate-reverse;opacity:0.5;}
+    @keyframes g1{0%{clip:rect(42px,9999px,44px,0);transform:skew(0.4deg);}20%{clip:rect(12px,9999px,59px,0);}40%{clip:rect(48px,9999px,29px,0);}60%{clip:rect(42px,9999px,73px,0);}80%{clip:rect(63px,9999px,27px,0);}100%{clip:rect(34px,9999px,55px,0);}}
+    @keyframes g2{0%{clip:rect(65px,9999px,99px,0);transform:skew(-0.2deg);}25%{clip:rect(79px,9999px,19px,0);}50%{clip:rect(68px,9999px,11px,0);}75%{clip:rect(54px,9999px,98px,0);}100%{clip:rect(94px,9999px,49px,0);}}
+
+    .hero-desc{font-family:var(--font-m);font-size:0.9rem;letter-spacing:0.04em;color:var(--muted);max-width:480px;line-height:2;position:relative;z-index:1;margin:2rem 0 2.5rem;}
+    .hero-desc .hl{color:var(--green);}
+    .hero-btns{display:flex;gap:1rem;flex-wrap:wrap;position:relative;z-index:1;}
+    .btn-loki{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--green3),#006638);color:#c8ffdf;font-family:var(--font-s);font-weight:700;font-size:0.82rem;letter-spacing:0.2em;text-transform:uppercase;padding:0.9rem 2.2rem;text-decoration:none;border:1px solid rgba(0,255,136,0.3);transition:all 0.3s;}
+    .btn-loki:hover{background:linear-gradient(135deg,#005a30,#008844);box-shadow:0 0 30px rgba(0,255,136,0.25);transform:translateY(-2px);}
+    .btn-outline-loki{display:inline-flex;align-items:center;gap:10px;background:transparent;color:var(--gold2);font-family:var(--font-s);font-weight:600;font-size:0.82rem;letter-spacing:0.2em;text-transform:uppercase;padding:0.9rem 2.2rem;text-decoration:none;border:1px solid var(--gold3);transition:all 0.3s;}
+    .btn-outline-loki:hover{border-color:var(--gold2);box-shadow:0 0 20px rgba(201,168,76,0.2);}
+
+    /* VARIANTS STRIP */
+    .variants-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin:0 5%;background:var(--border);position:relative;}
+    .variants-strip::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--green3),var(--green),var(--gold2),var(--green),var(--green3));}
+    .vs-card{background:var(--card);padding:2.5rem 2rem;text-align:center;position:relative;overflow:hidden;transition:background 0.3s;}
+    .vs-card:hover{background:#0d2820;}
+    .vs-card::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,255,136,0.03),transparent);opacity:0;transition:opacity 0.3s;}
+    .vs-card:hover::after{opacity:1;}
+    .vs-num{font-family:var(--font-h);font-size:3.2rem;color:rgba(201,168,76,0.07);display:block;line-height:1;}
+    .vs-title{font-family:var(--font-s);font-size:1.6rem;color:var(--gold2);letter-spacing:0.1em;margin:0.3rem 0;}
+    .vs-sub{font-family:var(--font-m);font-size:0.68rem;letter-spacing:0.2em;color:var(--green);text-transform:uppercase;}
+
+    /* SECTIONS */
+    .section{padding:5rem 5%;}
+    .stag{font-family:var(--font-m);font-size:0.68rem;letter-spacing:0.3em;color:var(--green);margin-bottom:0.6rem;text-transform:uppercase;}
+    .stag::before{content:'⟩ ';}
+    .stitle{font-family:var(--font-h);font-size:clamp(2rem,5vw,4.5rem);letter-spacing:0.06em;line-height:1.05;margin-bottom:1rem;}
+    .stitle .gw{color:var(--gold2);text-shadow:0 0 20px rgba(201,168,76,0.3);}
+    .ssub{font-family:var(--font-m);font-size:0.86rem;letter-spacing:0.04em;color:var(--muted);max-width:500px;line-height:1.95;margin-bottom:3rem;}
+
+    .nexus-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:1.5rem;}
+    .nc{background:var(--card);border:1px solid var(--border);padding:2.2rem;position:relative;overflow:hidden;transition:transform 0.3s,border-color 0.3s;}
+    .nc:hover{transform:translateY(-5px);border-color:rgba(0,255,136,0.3);}
+    .nc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--green3),var(--green));transform:scaleX(0);transform-origin:left;transition:transform 0.4s;}
+    .nc:hover::before{transform:scaleX(1);}
+    .nc::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at top left,rgba(0,255,136,0.04),transparent 60%);opacity:0;transition:opacity 0.3s;}
+    .nc:hover::after{opacity:1;}
+    .nc-n{position:absolute;top:0.8rem;right:1.2rem;font-family:var(--font-h);font-size:3.5rem;color:rgba(0,255,136,0.04);line-height:1;}
+    .nc-i{font-size:2rem;margin-bottom:1rem;display:block;filter:drop-shadow(0 0 8px var(--green));}
+    .nc h3{font-family:var(--font-s);font-size:1rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text);margin-bottom:0.6rem;position:relative;z-index:1;}
+    .nc p{font-family:var(--font-m);font-size:0.82rem;color:var(--muted);line-height:1.85;position:relative;z-index:1;}
+
+    /* QUOTE BAND */
+    .quote-band{margin:0 5%;padding:3.5rem;background:var(--card);border:1px solid var(--border);text-align:center;position:relative;overflow:hidden;}
+    .quote-band::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 50%,rgba(0,255,136,0.025),transparent);}
+    .quote-band::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--green),var(--gold2),var(--green),transparent);}
+    .qt{font-family:var(--font-h);font-size:clamp(1.3rem,3vw,2.6rem);letter-spacing:0.05em;color:var(--gold2);text-shadow:0 0 20px rgba(201,168,76,0.3);position:relative;z-index:1;line-height:1.4;}
+    .qa{font-family:var(--font-m);font-size:0.72rem;letter-spacing:0.3em;color:var(--muted);margin-top:1.2rem;text-transform:uppercase;position:relative;z-index:1;}
+
+    footer{margin-top:4rem;border-top:1px solid var(--border);background:var(--surface);padding:2rem 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;position:relative;}
+    footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--green),var(--gold2),var(--green),transparent);opacity:0.4;}
+    footer p{font-family:var(--font-m);font-size:0.7rem;letter-spacing:0.12em;color:var(--muted);}
+    .fl{display:flex;gap:1.5rem;}
+    .fl a{font-family:var(--font-s);font-size:0.78rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.2s;}
+    .fl a:hover{color:var(--green);}
+
+    @media(max-width:768px){
+      .nav-links{display:none;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(2,5,8,0.98);border-bottom:1px solid var(--border);padding:1rem 5%;}
+      .nav-links.open{display:flex;}
+      .nav-links a{padding:0.75rem 0;border-bottom:1px solid var(--border);}
+      .hamburger{display:flex;}
+      .variants-strip{grid-template-columns:1fr;}
+      .portal{display:none;}
+      .hero-btns{flex-direction:column;align-items:flex-start;}
+      footer{flex-direction:column;align-items:flex-start;}
+    }
+  </style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="tva-stamp">TVA CLASSIFIED · NEXUS EVENT DETECTED</div>
+
+<nav>
+  <a href="home.html" class="logo"><span class="logo-snake">🐍</span> LOKI</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="home.html" class="active">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<section class="hero" id="hero">
+  <div class="timeline-lines" id="timelineLines"></div>
+  <div class="portal"><div class="portal-inner">ᚱ</div></div>
+
+  <div class="variant-tag"><span class="vbadge">VARIANT L1130</span> SACRED TIMELINE CONFIRMED</div>
+
+  <h1>
+    <span class="h1-green">God of Mischief</span>
+    <span class="h1-main glitch" data-text="LOKI">LOKI</span>
+    <span class="h1-wire">Multiverse</span>
+  </h1>
+
+  <p class="hero-desc">The <span class="hl">Sacred Timeline</span> never accounted for someone like me. I am the trickster who walked the multiverse, rewrote fate, and emerged — <span class="hl">glorious</span>.</p>
+
+  <div class="hero-btns">
+    <a href="about.html" class="btn-loki">EXPLORE THE NEXUS ⚡</a>
+    <a href="contact.html" class="btn-outline-loki">CONTACT VARIANT</a>
+  </div>
+</section>
+
+<div class="variants-strip">
+  <div class="vs-card"><span class="vs-num">∞</span><div class="vs-title">Variants</div><div class="vs-sub">Across The Multiverse</div></div>
+  <div class="vs-card"><span class="vs-num">ᚱ</span><div class="vs-title">Nexus Events</div><div class="vs-sub">Detected & Unresolved</div></div>
+  <div class="vs-card"><span class="vs-num">VII</span><div class="vs-title">Timelines</div><div class="vs-sub">Branching & Broken</div></div>
+</div>
+
+<section class="section">
+  <div class="stag">powers & dominion</div>
+  <h2 class="stitle">THE <span class="gw">ARTS OF</span><br>MISCHIEF</h2>
+  <p class="ssub">Every timeline has its trickster. Every variant has a purpose. These are mine.</p>
+  <div class="nexus-grid">
+    <div class="nc"><span class="nc-n">I</span><span class="nc-i">🔮</span><h3>Illusion Craft</h3><p>Shapeshifting realities. Making the impossible look inevitable. The art of showing people what they want — not what is.</p></div>
+    <div class="nc"><span class="nc-n">II</span><span class="nc-i">⚡</span><h3>Sorcery & Magic</h3><p>Asgardian sorcery refined across a thousand timelines. Energy manipulation, temporal anchoring, and the ancient dark arts.</p></div>
+    <div class="nc"><span class="nc-n">III</span><span class="nc-i">🐍</span><h3>Strategic Deception</h3><p>The grandmaster of manipulation. Every move 12 steps ahead. Trust no one — especially not the god of mischief.</p></div>
+    <div class="nc"><span class="nc-n">IV</span><span class="nc-i">👑</span><h3>God-Level Rhetoric</h3><p>Words are my sharpest weapon. I have talked my way out of death — literally — more than once across timelines.</p></div>
+    <div class="nc"><span class="nc-n">V</span><span class="nc-i">🌿</span><h3>Temporal Mastery</h3><p>I've walked the Sacred Timeline, pruned branches, survived the void. Time bends to the god of mischief.</p></div>
+    <div class="nc"><span class="nc-n">VI</span><span class="nc-i">🗡️</span><h3>Combat Supremacy</h3><p>Twin daggers. Asgardian strength. A body forged across countless battles in realms beyond comprehension.</p></div>
+  </div>
+</section>
+
+<div class="quote-band">
+  <p class="qt">"I am Loki of Asgard,<br>and I am burdened with glorious purpose."</p>
+  <p class="qa">— Variant L1130 · Sacred Timeline · TVA File #7743</p>
+</div>
+
+<footer>
+  <p>© THE SACRED TIMELINE — ALL VARIANTS RESERVED — TVA OVERSIGHT ACTIVE</p>
+  <div class="fl">
+    <a href="#">Pruning Policy</a><a href="#">TVA Terms</a><a href="contact.html">Contact</a>
+  </div>
+</footer>
+
+<script>
+  const cursor=document.getElementById('cursor'),dot=document.getElementById('cursorDot');
+  let mx=0,my=0,cx=0,cy=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px';});
+  function anim(){cx+=(mx-cx)*0.1;cy+=(my-cy)*0.1;cursor.style.left=cx+'px';cursor.style.top=cy+'px';requestAnimationFrame(anim);}anim();
+
+  const tl=document.getElementById('timelineLines');
+  for(let i=0;i<14;i++){const l=document.createElement('div');l.className='tl-line';l.style.cssText=`top:${5+i*7}%;width:${30+Math.random()*60}%;animation-duration:${10+Math.random()*14}s;animation-delay:${Math.random()*8}s;opacity:${0.2+Math.random()*0.5};`;tl.appendChild(l);}
+
+  const runes=['ᚱ','ᚦ','ᚠ','ᚢ','ᚩ','ᚷ','ᚹ','ᛁ','ᛇ','ᛈ'];
+  const hero=document.getElementById('hero');
+  for(let i=0;i<14;i++){const r=document.createElement('div');r.className='rune';r.textContent=runes[i%runes.length];r.style.cssText=`left:${Math.random()*100}%;top:${10+Math.random()*80}%;animation-duration:${5+Math.random()*7}s;animation-delay:${Math.random()*5}s;font-size:${1+Math.random()*2.5}rem;`;hero.appendChild(r);}
+</script>
+</body>
+</html>
